@@ -1,14 +1,14 @@
 {
   "regular": {
-    "name": "",
-    "roaster": "",
-    "notes": "",
-    "photo": ""
+    "name": "Fast Forward",
+    "roaster": "Counter Culture",
+    "notes": "nutty · sweet · creamy",
+    "photo": "regular-2026-12-07.jpg"
   },
   "decaf": {
-    "name": "",
-    "roaster": "",
-    "notes": "",
-    "photo": ""
+    "name": "CO2 Decaf Colombian",
+    "roaster": "Coffee Bean Direct",
+    "notes": "berry · citrus · chocolate",
+    "photo": "decaf-2026-12-07.jpg"
   }
 }
