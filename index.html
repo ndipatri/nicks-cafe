@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nick's Cafe</title>
+<style>
+  :root {
+    --paper: #efe3c4;
+    --ink: #1d1a17;
+    --red: #c8372d;
+    --yellow: #e9b124;
+    --blue: #1f4f7d;
+  }
+  html, body { margin: 0; height: 100%; }
+  /* The poster is 9:16 and as big as fits; --u is a hundredth of its width. */
+  :root { --u: min(1vw, 0.5625vh); }
+  body {
+    background: var(--ink);
+    font-family: "Liberation Sans Narrow", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", sans-serif;
+    font-stretch: condensed;
+    color: var(--ink);
+  }
+  .poster {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: calc(100 * var(--u) - 2 * 1.6 * var(--u)); height: calc(177.78 * var(--u) - 2 * 1.6 * var(--u));
+    box-sizing: border-box;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.35), transparent 55%),
+      radial-gradient(ellipse at 85% 90%, rgba(120,80,20,.18), transparent 60%),
+      var(--paper);
+    border: calc(.5 * var(--u)) solid var(--ink);
+    outline: calc(.5 * var(--u)) solid var(--paper); outline-offset: calc(-1.6 * var(--u));
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  /* The top: sun, colour bands and the racer. */
+  .hero { position: relative; flex: 0 0 47%; overflow: hidden; }
+  .sun { position: absolute; width: calc(62 * var(--u)); height: calc(62 * var(--u)); border-radius: 50%; background: var(--yellow); right: calc(-8 * var(--u)); bottom: calc(-14 * var(--u)); }
+  .hero svg.bands { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .title { position: absolute; left: 0; right: 0; top: 3%; text-align: center; line-height: .82; }
+  .title .nicks { font-weight: bold; font-size: calc(11 * var(--u)); letter-spacing: calc(.6 * var(--u)); color: var(--ink); }
+  .title .cafe {
+    font-weight: bold; font-size: calc(25 * var(--u)); letter-spacing: calc(1 * var(--u)); color: var(--red);
+    text-shadow: calc(1 * var(--u)) calc(1 * var(--u)) 0 var(--ink);
+  }
+  .racer { position: absolute; left: 12%; right: 12%; bottom: 2%; }
+  .racer svg { width: 100%; display: block; }
+  .strap {
+    background: var(--blue); color: var(--paper);
+    text-align: center; font-weight: bold; letter-spacing: calc(1.6 * var(--u));
+    font-size: calc(5 * var(--u)); padding: calc(1.3 * var(--u)) 0; border-top: calc(.6 * var(--u)) solid var(--ink); border-bottom: calc(.6 * var(--u)) solid var(--ink);
+  }
+  .strap small { display: block; font-size: calc(2.2 * var(--u)); letter-spacing: calc(1 * var(--u)); color: var(--yellow); margin-top: calc(.4 * var(--u)); font-family: "DejaVu Sans", sans-serif; font-weight: normal; }
+  .beans { flex: 1; display: flex; gap: calc(3 * var(--u)); padding: calc(3 * var(--u)) calc(3 * var(--u)) calc(2 * var(--u)); min-height: 0; }
+  .bean { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .photo {
+    flex: 1; min-height: 0; position: relative;
+    border: calc(.6 * var(--u)) solid var(--ink);
+    background: #fff center / cover no-repeat;
+    box-shadow: calc(1.2 * var(--u)) calc(1.2 * var(--u)) 0 var(--ink);
+  }
+  /* A race number pinned to each photo. */
+  .bib {
+    position: absolute; top: calc(-1 * var(--u)); left: 50%; transform: translateX(-50%) rotate(-3deg);
+    background: #fbf7ec; border: calc(.4 * var(--u)) solid var(--ink); padding: calc(.4 * var(--u)) calc(2.4 * var(--u)) calc(.8 * var(--u));
+    text-align: center; font-weight: bold; line-height: 1; white-space: nowrap;
+    box-shadow: calc(.5 * var(--u)) calc(.5 * var(--u)) 0 rgba(0,0,0,.35);
+  }
+  .bib .no { font-size: calc(2 * var(--u)); letter-spacing: calc(.4 * var(--u)); font-family: "DejaVu Sans", sans-serif; }
+  .bib .kind { font-size: calc(5 * var(--u)); letter-spacing: calc(.6 * var(--u)); }
+  .regular .bib .kind { color: var(--red); }
+  .decaf .bib .kind { color: var(--blue); }
+  .bib::before, .bib::after { content: ""; position: absolute; top: calc(.8 * var(--u)); width: calc(1 * var(--u)); height: calc(1 * var(--u)); border-radius: 50%; background: #999; }
+  .bib::before { left: calc(.8 * var(--u)); } .bib::after { right: calc(.8 * var(--u)); }
+  .info { padding-top: calc(2.4 * var(--u)); text-align: center; min-height: calc(20 * var(--u)); }
+  .info h2 { margin: 0; font-size: calc(5.6 * var(--u)); line-height: 1; letter-spacing: calc(.2 * var(--u)); text-transform: uppercase; }
+  .roaster { font-family: "DejaVu Sans", sans-serif; font-size: calc(2.3 * var(--u)); letter-spacing: calc(.6 * var(--u)); text-transform: uppercase; margin-top: calc(.8 * var(--u)); }
+  .notes { font-family: "DejaVu Serif", serif; font-style: italic; font-size: calc(2.8 * var(--u)); margin-top: calc(.6 * var(--u)); color: #4a4036; }
+  .oops { text-align: center; color: var(--red); font-family: "DejaVu Sans", sans-serif; font-size: calc(2.2 * var(--u)); }
+  .oops:empty { display: none; }
+  .foot { text-align: center; font-family: "DejaVu Sans", sans-serif; font-size: calc(1.9 * var(--u)); letter-spacing: calc(.8 * var(--u)); padding-bottom: calc(2.4 * var(--u)); }
+
+  .left, .right { display: contents; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="left">
+    <div class="hero">
+      <div class="sun"></div>
+      <svg class="bands" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,78 100,52 100,64 0,90" fill="#c8372d"/>
+        <polygon points="0,90 100,64 100,72 0,98" fill="#1f4f7d"/>
+        <polygon points="0,98 100,72 100,100 0,100" fill="#1d1a17" opacity=".08"/>
+      </svg>
+      <div class="title"><div class="nicks">NICK'S</div><div class="cafe">CAFE</div></div>
+      <div class="racer">
+        <svg viewBox="0 0 220 140" aria-hidden="true">
+          <defs>
+            <pattern id="plaid" width="8" height="8" patternUnits="userSpaceOnUse">
+              <rect width="8" height="8" fill="#9fb3d6"/>
+              <rect width="8" height="2.4" fill="#6f86b8"/><rect width="2.4" height="8" fill="#6f86b8" opacity=".8"/>
+              <rect y="5" width="8" height=".8" fill="#fbf7ec" opacity=".7"/>
+            </pattern>
+          </defs>
+          <!-- speed lines, behind (it rides to the left) -->
+          <g stroke="#1d1a17" stroke-width="2.5" stroke-linecap="round">
+            <line x1="196" y1="56" x2="218" y2="56"/><line x1="200" y1="96" x2="220" y2="96"/><line x1="192" y1="118" x2="212" y2="118"/>
+          </g>
+          <!-- wheels: small in front, big behind -->
+          <g fill="none" stroke="#1d1a17">
+            <circle cx="40" cy="118" r="19" stroke-width="5"/><circle cx="40" cy="118" r="13" stroke-width=".8"/>
+            <circle cx="168" cy="108" r="28" stroke-width="5"/><circle cx="168" cy="108" r="21" stroke-width=".8"/>
+          </g>
+          <circle cx="40" cy="118" r="2.4" fill="#1d1a17"/><circle cx="168" cy="108" r="2.6" fill="#1d1a17"/>
+          <!-- basket -->
+          <path d="M160 72 L196 70 L192 84 L162 86 Z" fill="#2f63c9" stroke="#1d1a17" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M168 73 v12 M176 72.5 v12 M184 72 v12" stroke="#1d1a17" stroke-width="1"/>
+          <!-- frame: red boom, fork, stays, tall stem -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g stroke="#1d1a17" stroke-width="8"><path d="M50 92 L146 88 L168 108"/><path d="M62 76 L40 118"/><path d="M150 80 L168 108"/></g>
+            <g stroke="#c8372d" stroke-width="4.5"><path d="M50 92 L146 88 L168 108"/><path d="M62 76 L40 118"/><path d="M150 80 L168 108"/></g>
+            <path d="M62 78 L86 26" stroke="#1d1a17" stroke-width="5.5"/>
+            <path d="M62 78 L86 26" stroke="#c9c4b8" stroke-width="2.6"/>
+            <path d="M78 24 L98 30" stroke="#1d1a17" stroke-width="4"/>
+          </g>
+          <!-- seat: base and reclined back -->
+          <path d="M128 86 L150 84 L170 34" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- crank -->
+          <circle cx="54" cy="92" r="5.5" fill="#fbf7ec" stroke="#1d1a17" stroke-width="2.2"/>
+          <!-- legs: knees up, feet forward on the pedals -->
+          <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M136 80 L104 58" stroke="#1d1a17" stroke-width="12"/><path d="M136 80 L104 58" stroke="#c8b48a" stroke-width="8"/>
+            <path d="M104 58 L60 80" stroke="#1d1a17" stroke-width="7"/>
+            <path d="M136 82 L110 70" stroke="#1d1a17" stroke-width="12" opacity=".9"/><path d="M136 82 L110 70" stroke="#b8a479" stroke-width="8"/>
+            <path d="M110 70 L60 100" stroke="#1d1a17" stroke-width="7" opacity=".85"/>
+          </g>
+          <path d="M54 76 l10 -2 l2 6 l-10 3 z M54 96 l10 -2 l2 6 l-10 3 z" fill="#1d1a17"/>
+          <!-- torso, reclined: plaid shirt -->
+          <path d="M134 82 L162 40" stroke="#1d1a17" stroke-width="19" stroke-linecap="round"/>
+          <path d="M134 82 L162 40" stroke="url(#plaid)" stroke-width="15" stroke-linecap="round"/>
+          <!-- arm to the bars -->
+          <path d="M156 46 L122 46 L94 28" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M156 46 L122 46" fill="none" stroke="url(#plaid)" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- the dog, held to the chest -->
+          <g stroke="#1d1a17" stroke-width="2">
+            <ellipse cx="146" cy="56" rx="12" ry="15" fill="#fbf7ec"/>
+            <circle cx="141" cy="38" r="10" fill="#fbf7ec"/>
+            <path d="M132 33 q-5 5 -1 11 q4 -2 4 -8 z M150 33 q5 5 1 11 q-4 -2 -4 -8 z" fill="#f1ead8"/>
+            <path d="M138 50 h10 v6 h-10 z" fill="#d9782d"/>
+          </g>
+          <circle cx="137.5" cy="37" r="1.4" fill="#1d1a17"/><circle cx="144.5" cy="37" r="1.4" fill="#1d1a17"/>
+          <circle cx="141" cy="42" r="1.7" fill="#1d1a17"/>
+          <!-- the other arm round the dog -->
+          <path d="M162 46 Q160 66 140 64" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round"/>
+          <!-- head, glasses, green helmet -->
+          <circle cx="168" cy="22" r="9" fill="#e8c4a0" stroke="#1d1a17" stroke-width="2"/>
+          <path d="M159 23 h7 M161 23 a2 2 0 1 0 0.1 0" stroke="#1d1a17" stroke-width="1.2" fill="none"/>
+          <path d="M158 20 Q160 6 172 8 Q180 10 179 20 Z" fill="#2f8a4a" stroke="#1d1a17" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M163 12 q4 -3 9 -2" stroke="#9fe0b0" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="strap">NOW SERVING<small>ESPRESSO &middot; BICYCLES</small></div>
+  </div>
+  <div class="right">
+    <div class="beans">
+      <div class="bean regular" id="regular">
+        <div class="photo"><div class="bib"><div class="no">No. 1</div><div class="kind">REGULAR</div></div></div>
+        <div class="info"><h2></h2><div class="roaster"></div><div class="notes"></div></div>
+      </div>
+      <div class="bean decaf" id="decaf">
+        <div class="photo"><div class="bib"><div class="no">No. 2</div><div class="kind">DECAF</div></div></div>
+        <div class="info"><h2></h2><div class="roaster"></div><div class="notes"></div></div>
+      </div>
+    </div>
+    <div class="oops" id="oops"></div>
+    <div class="foot">GRAN PREMIO DELL'ESPRESSO</div>
+  </div>
+</div>
+<script>
+  // A plain paper bag, for a bean with no photo yet.
+  function bag(bg, color) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice">' +
+      '<rect width="100" height="130" fill="' + bg + '"/>' +
+      '<path d="M22 16 h56 l7 104 h-70 z" fill="' + color + '"/>' +
+      '<path d="M22 16 h56 v9 h-56 z" fill="#0004"/>' +
+      '<rect x="32" y="52" width="36" height="30" rx="3" fill="#f3ecdc"/></svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+  const STAND_IN = { regular: bag('#d9cbb0', '#8a5a2b'), decaf: bag('#cfd6d9', '#3b5b7a') };
+
+  // Fills one slot from beans.json; anything missing is left out.
+  function show(slot, bean) {
+    bean = bean || {};
+    const el = document.getElementById(slot);
+    const text = (v) => (typeof v === 'string' ? v.trim() : '');
+    el.querySelector('h2').textContent = text(bean.name) || 'Coming soon';
+    el.querySelector('.roaster').textContent = text(bean.roaster);
+    el.querySelector('.notes').textContent = text(bean.notes);
+    const photo = text(bean.photo);
+    el.querySelector('.photo').style.backgroundImage = photo
+      ? 'url("photos/' + encodeURIComponent(photo) + '"), ' + STAND_IN[slot]
+      : STAND_IN[slot];
+  }
+
+  show('regular'); show('decaf');
+  fetch('beans.json?' + Date.now(), { cache: 'no-store' })
+    .then((r) => { if (!r.ok) throw new Error('beans.json: ' + r.status); return r.json(); })
+    .then((beans) => { show('regular', beans.regular); show('decaf', beans.decaf); })
+    .catch((e) => { document.getElementById('oops').textContent = "Couldn't read beans.json (" + e.message + ')'; });
+</script>
+</body>
+</html>
