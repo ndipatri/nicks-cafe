@@ -1,4 +1,4 @@
-# Nick's Cafe
+# Mochi Cafe
 
 The "Now Serving" sign for the TV next to the espresso machine: a vintage racing poster with the two beans in the grinders, one regular and one decaf.
 
@@ -27,4 +27,4 @@ You can delete an old photo from `photos` once it isn't in `beans.json`.
 
 - **The sign says "Couldn't read beans.json"**: a quote or comma went missing in the last edit. Open `beans.json` and compare it with the example above.
 - **A bean shows the plain paper bag**: its `photo` name doesn't match a file in `photos` exactly (capitals count), or it isn't a JPEG, PNG or WebP.
-- **The TV still shows the old beans**: wait for its next refresh, or play Nick's Cafe again from the tvBox website.
+- **The TV still shows the old beans**: wait for its next refresh, or play Mochi Cafe again from the tvBox website.
