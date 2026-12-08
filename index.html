@@ -79,6 +79,9 @@
   .oops { text-align: center; color: var(--red); font-family: "DejaVu Sans", sans-serif; font-size: calc(2.2 * var(--u)); }
   .oops:empty { display: none; }
 
+  /* Room at the bottom for what the TV draws over the page (the time and weather, the QR code). */
+  .foot { flex: 0 0 calc(12 * var(--u)); }
+
   .left, .right { display: contents; }
 </style>
 </head>
@@ -174,6 +177,7 @@
       </div>
     </div>
     <div class="oops" id="oops"></div>
+    <div class="foot"></div>
   </div>
 </div>
 <script>
