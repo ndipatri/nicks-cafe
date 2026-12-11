@@ -36,13 +36,11 @@
     overflow: hidden;
     display: flex; flex-direction: column;
   }
-  /* The top: sun, colour bands and the racer. */
+  /* The top: the ride, with the name over it. */
   .hero { position: relative; flex: 0 0 47%; overflow: hidden; }
-  .sun { position: absolute; width: calc(62 * var(--u)); height: calc(62 * var(--u)); border-radius: 50%; background: var(--yellow); right: calc(-8 * var(--u)); bottom: calc(-14 * var(--u)); }
-  .hero svg.bands { position: absolute; inset: 0; width: 100%; height: 100%; }
-  /* The name, chalked on a little board in the top corner of the sky. */
+  /* The name, chalked on a little board over the sky in the top-left of the ride. */
   .title {
-    position: absolute; left: 7%; right: 7%; top: 1%; z-index: 1;
+    position: absolute; left: 3%; width: 37.4%; top: 3%; z-index: 1;
     text-align: center; line-height: .86; padding: calc(1 * var(--u)) 0 calc(1.2 * var(--u));
     background:
       radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.10), transparent 60%),
@@ -55,11 +53,11 @@
     font-stretch: normal;
   }
   .title .chalk { filter: url(#chalk); }
-  .title .name { font-weight: 700; font-size: calc(11 * var(--u)); letter-spacing: calc(1.4 * var(--u)); color: #ffe680; text-shadow: 0 0 calc(.8 * var(--u)) rgba(255,230,128,.45); }
-  .title .cafe { font-weight: 700; font-size: calc(19 * var(--u)); letter-spacing: calc(1.6 * var(--u)); color: #ff9a86; text-shadow: 0 0 calc(.8 * var(--u)) rgba(255,154,134,.45); }
+  .title .name { font-weight: 700; font-size: calc(6.05 * var(--u)); letter-spacing: calc(.88 * var(--u)); color: #ffe680; text-shadow: 0 0 calc(.8 * var(--u)) rgba(255,230,128,.45); }
+  .title .cafe { font-weight: 700; font-size: calc(9.35 * var(--u)); letter-spacing: calc(.88 * var(--u)); color: #ff9a86; text-shadow: 0 0 calc(.8 * var(--u)) rgba(255,154,134,.45); }
   .title .swash { display: block; width: 62%; height: calc(3 * var(--u)); margin: calc(.4 * var(--u)) auto 0; }
-  .racer { position: absolute; left: 12%; right: 12%; bottom: 2%; }
-  .racer svg { width: 100%; display: block; }
+  /* The ride: Mochi and his person braving the storm, filling the top. */
+  .ride { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
   .strap {
     background: var(--blue); color: var(--paper);
     text-align: center; font-weight: bold; letter-spacing: calc(1.6 * var(--u));
@@ -104,12 +102,7 @@
 <div class="poster">
   <div class="left">
     <div class="hero">
-      <div class="sun"></div>
-      <svg class="bands" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <polygon points="0,78 100,52 100,64 0,90" fill="#c8372d"/>
-        <polygon points="0,90 100,64 100,72 0,98" fill="#1f4f7d"/>
-        <polygon points="0,98 100,72 100,100 0,100" fill="#1d1a17" opacity=".08"/>
-      </svg>
+      <img class="ride" src="photos/mochi-ride.gif" alt="Riding the recumbent bike with Mochi through a storm">
       <div class="title">
         <div class="chalk">
           <div class="name">MOCHI</div>
@@ -127,72 +120,6 @@
           <feComposite in="rough" in2="holes" operator="in"/>
         </filter>
       </svg>
-      <div class="racer">
-        <svg viewBox="0 0 220 140" aria-hidden="true">
-          <defs>
-            <pattern id="plaid" width="8" height="8" patternUnits="userSpaceOnUse">
-              <rect width="8" height="8" fill="#9fb3d6"/>
-              <rect width="8" height="2.4" fill="#6f86b8"/><rect width="2.4" height="8" fill="#6f86b8" opacity=".8"/>
-              <rect y="5" width="8" height=".8" fill="#fbf7ec" opacity=".7"/>
-            </pattern>
-          </defs>
-          <!-- speed lines, behind (it rides to the left) -->
-          <g stroke="#1d1a17" stroke-width="2.5" stroke-linecap="round">
-            <line x1="196" y1="56" x2="218" y2="56"/><line x1="200" y1="96" x2="220" y2="96"/><line x1="192" y1="118" x2="212" y2="118"/>
-          </g>
-          <!-- wheels: small in front, big behind -->
-          <g fill="none" stroke="#1d1a17">
-            <circle cx="40" cy="118" r="19" stroke-width="5"/><circle cx="40" cy="118" r="13" stroke-width=".8"/>
-            <circle cx="168" cy="108" r="28" stroke-width="5"/><circle cx="168" cy="108" r="21" stroke-width=".8"/>
-          </g>
-          <circle cx="40" cy="118" r="2.4" fill="#1d1a17"/><circle cx="168" cy="108" r="2.6" fill="#1d1a17"/>
-          <!-- basket -->
-          <path d="M160 72 L196 70 L192 84 L162 86 Z" fill="#2f63c9" stroke="#1d1a17" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M168 73 v12 M176 72.5 v12 M184 72 v12" stroke="#1d1a17" stroke-width="1"/>
-          <!-- frame: red boom, fork, stays, tall stem -->
-          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <g stroke="#1d1a17" stroke-width="8"><path d="M50 92 L146 88 L168 108"/><path d="M62 76 L40 118"/><path d="M150 80 L168 108"/></g>
-            <g stroke="#c8372d" stroke-width="4.5"><path d="M50 92 L146 88 L168 108"/><path d="M62 76 L40 118"/><path d="M150 80 L168 108"/></g>
-            <path d="M62 78 L86 26" stroke="#1d1a17" stroke-width="5.5"/>
-            <path d="M62 78 L86 26" stroke="#c9c4b8" stroke-width="2.6"/>
-            <path d="M78 24 L98 30" stroke="#1d1a17" stroke-width="4"/>
-          </g>
-          <!-- seat: base and reclined back -->
-          <path d="M128 86 L150 84 L170 34" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- crank -->
-          <circle cx="54" cy="92" r="5.5" fill="#fbf7ec" stroke="#1d1a17" stroke-width="2.2"/>
-          <!-- legs: knees up, feet forward on the pedals -->
-          <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <path d="M136 80 L104 58" stroke="#1d1a17" stroke-width="12"/><path d="M136 80 L104 58" stroke="#c8b48a" stroke-width="8"/>
-            <path d="M104 58 L60 80" stroke="#1d1a17" stroke-width="7"/>
-            <path d="M136 82 L110 70" stroke="#1d1a17" stroke-width="12" opacity=".9"/><path d="M136 82 L110 70" stroke="#b8a479" stroke-width="8"/>
-            <path d="M110 70 L60 100" stroke="#1d1a17" stroke-width="7" opacity=".85"/>
-          </g>
-          <path d="M54 76 l10 -2 l2 6 l-10 3 z M54 96 l10 -2 l2 6 l-10 3 z" fill="#1d1a17"/>
-          <!-- torso, reclined: plaid shirt -->
-          <path d="M134 82 L162 40" stroke="#1d1a17" stroke-width="19" stroke-linecap="round"/>
-          <path d="M134 82 L162 40" stroke="url(#plaid)" stroke-width="15" stroke-linecap="round"/>
-          <!-- arm to the bars -->
-          <path d="M156 46 L122 46 L94 28" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M156 46 L122 46" fill="none" stroke="url(#plaid)" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- the dog, held to the chest -->
-          <g stroke="#1d1a17" stroke-width="2">
-            <ellipse cx="146" cy="56" rx="12" ry="15" fill="#fbf7ec"/>
-            <circle cx="141" cy="38" r="10" fill="#fbf7ec"/>
-            <path d="M132 33 q-5 5 -1 11 q4 -2 4 -8 z M150 33 q5 5 1 11 q-4 -2 -4 -8 z" fill="#f1ead8"/>
-            <path d="M138 50 h10 v6 h-10 z" fill="#d9782d"/>
-          </g>
-          <circle cx="137.5" cy="37" r="1.4" fill="#1d1a17"/><circle cx="144.5" cy="37" r="1.4" fill="#1d1a17"/>
-          <circle cx="141" cy="42" r="1.7" fill="#1d1a17"/>
-          <!-- the other arm round the dog -->
-          <path d="M162 46 Q160 66 140 64" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round"/>
-          <!-- head, glasses, green helmet -->
-          <circle cx="168" cy="22" r="9" fill="#e8c4a0" stroke="#1d1a17" stroke-width="2"/>
-          <path d="M159 23 h7 M161 23 a2 2 0 1 0 0.1 0" stroke="#1d1a17" stroke-width="1.2" fill="none"/>
-          <path d="M158 20 Q160 6 172 8 Q180 10 179 20 Z" fill="#2f8a4a" stroke="#1d1a17" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M163 12 q4 -3 9 -2" stroke="#9fe0b0" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        </svg>
-      </div>
     </div>
     <div class="strap">NOW SERVING<small>ESPRESSO &middot; BICYCLES</small></div>
   </div>
